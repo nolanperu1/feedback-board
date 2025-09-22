@@ -40,8 +40,6 @@ export function useAuth() {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
-      // After a successful sign‑in the onAuthStateChanged listener
-      // will update `user` automatically.
     } catch (e) {
       error.value = e.message;
     }

@@ -24,9 +24,10 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import { useAuth } from '@/composables/useAuth';
 import { useFeedback } from '@/composables/useFeedback';
+import { toggleLike } from '@/composables/useLike';
 
 const { user } = useAuth();
 const { feedbacks, loading, error, addFeedback, likeFeedback } = useFeedback();
@@ -42,7 +43,7 @@ const postFeedback = async () => {
 };
 
 const like = async fb => {
-  await likeFeedback(fb.id, fb.likes);
+  await toggleLike(fb.id);
 };
 
 const formatDate = seconds => {

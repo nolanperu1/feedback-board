@@ -43,21 +43,8 @@ export function useFeedback() {
     }
   };
 
-  // simple “like” increment
-  const likeFeedback = async (id, currentLikes) => {
-    try {
-      const feedbackDocRef = doc(db, 'feedback', id);
-      await updateDoc(feedbackDocRef, {
-        likes: increment(1),
-      });
-    } catch (e) {
-      console.error('Like failed:', e);
-      error.value = e.message;
-    }
-  };
-
   onMounted(startListener);
   onUnmounted(stopListener);
 
-  return { feedbacks, loading, error, addFeedback, likeFeedback };
+  return { feedbacks, loading, error, addFeedback, };
 }
