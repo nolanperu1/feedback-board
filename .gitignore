@@ -32,3 +32,8 @@ coverage
 # Local environment files – keep them out of the repo
 .env.local
 .env.*.local
+
+#Firebase hosting
+.firebase/
+.firebaserc
+firebase.json

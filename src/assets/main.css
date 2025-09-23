@@ -73,3 +73,9 @@ a,
   align-self: flex-start;       /* left‑align button on mobile */
 }
 }
+
+.like-btn.liked {
+  color: #0d6efd;
+  background: #8cb6f0;
+  border-color: #0d6efd;
+}

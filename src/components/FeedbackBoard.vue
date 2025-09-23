@@ -15,7 +15,9 @@
       <article v-for="fb in feedbacks" :key="fb.id" class="post">
         <p><strong>{{ fb.author }}:</strong> {{ fb.title }} <br> {{ fb.text }}</p>
         <small>{{ formatDate(fb.createdAt?.seconds) }}</small>
-        <button @click="like(fb)">👍 {{ fb.likes }}</button>
+        <button @click="handleLike(fb)" class="like-btn" :class="{ liked: userHasLiked(fb, user.uid) }">
+          👍 {{ fb.likes }}
+        </button>
       </article>
     </div>
 
@@ -27,10 +29,10 @@
 import { ref } from 'vue';
 import { useAuth } from '@/composables/useAuth';
 import { useFeedback } from '@/composables/useFeedback';
-import { toggleLike } from '@/composables/useLike';
+import { toggleLike, userHasLiked } from '@/composables/useLike';
 
 const { user } = useAuth();
-const { feedbacks, loading, error, addFeedback, likeFeedback } = useFeedback();
+const { feedbacks, loading, error, addFeedback } = useFeedback();
 
 const newTitle = ref('');
 const newText = ref('');
@@ -42,9 +44,14 @@ const postFeedback = async () => {
   newText.value = '';
 };
 
-const like = async fb => {
-  await toggleLike(fb.id);
-};
+async function handleLike(post) {
+  try {
+    const newState = await toggleLike(post.id);
+    post.liked = newState;
+  } catch (e) {
+    console.error('Like error:', e);
+  }
+}
 
 const formatDate = seconds => {
   if (!seconds) return '';
